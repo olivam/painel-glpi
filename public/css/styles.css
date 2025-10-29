@@ -1,0 +1,103 @@
+/* Core fonts */
+@font-face { font-family:'Inter'; src:url('../fonts/Inter-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter'; src:url('../fonts/Inter-Medium.woff2') format('woff2');  font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter'; src:url('../fonts/Inter-SemiBold.woff2') format('woff2');font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter'; src:url('../fonts/Inter-Bold.woff2') format('woff2');    font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter'; src:url('../fonts/Inter-ExtraBold.woff2') format('woff2'); font-weight:800; font-style:normal; font-display:swap; }
+
+html, body { height: 100%; }
+body{
+  background:#f6f7fb;
+  font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  font-size:18px; line-height:1.45; color:#212529;
+  overflow:auto; /* <- permitir scroll se a janela for menor que o layout */
+}
+.container-fluid { max-width: 100%; padding-left: 18px; padding-right: 18px; }
+
+/* ===== Forçar 100% (sem auto-scale) ===== */
+#appRoot{
+  transform:none !important;     /* zera qualquer escala herdada */
+  width:100%;
+  height:100%;
+  transform-origin:0 0;
+  will-change:auto;              /* não precisamos otimizar transform agora */
+}
+/* ======================================== */
+
+/* HERO */
+.hero {
+  background:#3f7fff; color:#fff;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px; box-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.hero-time { font-size:36px; font-weight:700; letter-spacing:.2px; }
+.hero-center { font-size:42px; font-weight:800; text-align:center; width:100%; letter-spacing:.2px; }
+.hero-center .count { font-size:56px; }
+
+/* Tendência: regras visuais */
+.trend-up   { color:#28a745; font-weight:900; }   /* ▲ verde */
+.trend-down { color:#dc3545; font-weight:900; }   /* ▼ vermelho */
+
+/* Barra cinza quando hoje=0 OU hoje=ontem */
+.trend-nonebar{
+  display:inline-block; width:40px; height:6px;
+  background:#adb5bd; border-radius:3px; margin-left:8px; vertical-align:middle;
+}
+
+.hero-right{display:flex;align-items:center;gap:10px}
+.hero-right .user{font-weight:700;font-size:16px;opacity:.95}
+
+.board{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:20px}
+.card-body h5{ font-weight:700; color:#212529; letter-spacing:.2px; }
+.count, .display-5, .table td, .table th { font-variant-numeric: tabular-nums; }
+.table { font-size:18px; }
+.table thead th{
+  background:#3e3f43;color:#fff;border-color:#2c2d31;font-weight:800;font-size:19px;letter-spacing:.3px;
+}
+.table td,.table th{vertical-align:middle;padding-top:16px;padding-bottom:16px;}
+.col-title a{ font-weight:600; }
+
+.link-blue{color:#1971c2;text-decoration:none;font-weight:600}
+.link-blue:hover{text-decoration:underline}
+
+.status-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:10px}
+.dot-new{background:#2ecc71}.dot-assigned{background:#6f42c1}.dot-planned{background:#17a2b8}.dot-waiting{background:#f59f00}.dot-solved{background:#28a745}.dot-closed{background:#6c757d}
+
+.prio{font-weight:700;text-align:center;border-radius:8px;padding:.45rem .6rem}
+.prio-1{background:#e7f5ff}.prio-2{background:#d3f9d8}.prio-3{background:#ffe3e3}.prio-4{background:#ffc9c9}.prio-5{background:#ffa8a8}
+
+.v-ok{color:#12b886;font-weight:700}.v-warn{color:#f59f00;font-weight:700}.v-bad{color:#fa5252;font-weight:800}
+.progress{height:20px}
+
+th.col-title, td.col-title{width:40%;max-width:800px}
+td.col-title > .title-two-lines{
+  white-space: normal; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical;
+  -webkit-line-clamp:2; line-height:1.35; max-height:calc(1.35em*2); text-overflow:ellipsis;
+}
+
+.badge.rounded-pill { box-shadow:0 1px 2px rgba(0,0,0,.15); font-weight:600; padding:.45rem .6rem; }
+.badge.badge-purple{ background-color:#6f42c1 !important; color:#fff !important; }
+
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:3000; }
+.popup-box { background:#fff; border-radius:16px; padding:28px 32px; box-shadow:0 20px 60px rgba(0,0,0,.35); text-align:center; max-width:680px; width:92%; animation:pop .2s ease-out; }
+.popup-title { font-size:30px; font-weight:900; margin-bottom:8px; }
+.popup-sub { font-size:18px; color:#495057; margin-bottom:16px; }
+.popup-ids { font-size:24px; font-weight:800; color:#0d6efd; word-break:break-word; }
+@keyframes pop { from {transform:scale(.98);opacity:.6;} to {transform:scale(1);opacity:1;} }
+
+.sound-toggle-text{
+  position: fixed; right: 16px; bottom: 16px; z-index: 4000;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border: none; border-radius: 12px;
+  background: #0d6efd; color: #fff; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(13,110,253,.35);
+}
+.sound-toggle-text:active{ transform: scale(0.98); }
+.sound-toggle-text .bell{ font-size: 20px; line-height: 1; }
+
+/* (Opcional) Ajustes quando a viewport é muito pequena */
+@media (max-width: 1366px) {
+  .hero-center { font-size: 36px; }
+  .hero-center .count { font-size: 48px; }
+  .table { font-size: 16px; }
+}
